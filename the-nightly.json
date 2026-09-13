@@ -1,0 +1,15 @@
+{
+  "$schema": "APK:Documentation/003_📖🔧🧩 Manual and Artifacts/APK:Softapps/TIME/Narratives/MANUAL PROCESSED - README.md",
+  "id": "the-nightly",
+  "note": "The worked example for the project -> narrative link. Cited by APK:Softapps/TIME/GANTT/show.json's \"narrative\" key, which is the only live use of it; renaming this file breaks that pair.",
+  "title": "The show runs three hundred times, so plan the night once",
+  "summary": "A nightly studio show is not three hundred projects; it is one night, declared once, with the crew and the gear referenced rather than retyped.",
+  "created": "2026-08-29",
+  "example": true,
+  "drawing": null,
+  "body": [
+    "The thing being planned is a single night — load in, rig, rehearse, run, strike — and then that night happening again, on a cadence, for a season. Writing it as three hundred copies of the same plan is how a schedule stops being readable and starts being a spreadsheet nobody opens twice.",
+    "So the night is written once and recurs; the rooms, the crew and the gear are declared once at the top of the project and referenced by id from the tasks that need them; and inside one night the cue stack is cued in milliseconds, because that is the resolution a show actually runs at.",
+    "This narrative is the worked example that goes with show.json, which is itself the worked example project. It exists so the project → narrative link has a real pair to be checked against, and it is flagged `example` so nobody mistakes it for a request that somebody made."
+  ]
+}
