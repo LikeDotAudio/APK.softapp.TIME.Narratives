@@ -1,7 +1,7 @@
 {
   "name": "Time Narratives",
   "category": "TIME",
-  "icon": "\u23f1\ufe0f",
-  "description": "Time, Scheduling & Synch Controls component for APK.audio ecosystem.",
-  "entry": "main.py"
+  "icon": "⏱️",
+  "description": "Narratives: the prose why behind a project or a drawing, plain JSON read by id by the GANTT and the OS timeline strip. No page of its own.",
+  "tech": "folder"
 }

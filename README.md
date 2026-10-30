@@ -59,6 +59,9 @@ python3 -c "import json,jsonschema;s=json.load(open('narrative.schema.json'));[j
 
 ---
 
+## 📚 Wiki
+The depth lives in the wiki: [Documentation/README.md](Documentation/README.md) — principles, architecture, delivery.
+
 ## 🛣 Plans
 Plans live only in the monorepo roadmap: `Documentation/🛣Roadmap/roadmap.htm`.
 
