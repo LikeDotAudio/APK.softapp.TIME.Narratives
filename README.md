@@ -1,21 +1,58 @@
 # TIME.Narratives
 
-> ⏱️ **Time Narratives** — Time, Scheduling & Synch Controls module for the  ecosystem.
+> ⏱️ **Time Narratives** — a folder of plain JSON narratives: the prose "why" behind a project or a drawing. It has no code; `TIME.gantt` reads a narrative to explain the project it has open.
 
 ---
 
 ## 🧩 Architectural Role
-* **Family**: 
-* **Category**: 
-* **Pipeline Stage**: 
+* **Family**: TIME (time, scheduling and sync)
+* **Category**: data — narrative documents, no executable
+* **Pipeline Stage**: planning — the story a Gantt project or a CAD drawing is tied to
 
 ---
 
 ## ⚙️ Repository Overview
-This repository is a modular, standalone component of the  Softapps suite. It operates as an independent Git repository integrated as a submodule under .
+A standalone Git repository, mounted as a submodule at `PODS/POD.THIN/Softapps/TIME/TIME.Narratives` in the APK.audio monorepo.
+
+| File | What it is |
+|---|---|
+| `the-nightly.json` | Worked example of the project → narrative link: a nightly show planned as one night, repeated. `"example": true`. Cited by `TIME.gantt/show.json` (`"narrative": "the-nightly"`) — renaming the file breaks that pair |
+| `big-picture-flow.json` | Why the CAD needed Flow blocks (source / process / split / sink, ports on fixed sides). Its drawing is `EDITORS/EDITORS.CAD.Like.audio/Drawings/big-picture-flow.dxf` |
+| `display.json` | The OS shell's display entry |
+
+### Narrative shape
+```json
+{
+  "$schema": "…",
+  "id": "the-nightly",          // equals the file name without .json
+  "title": "…",
+  "summary": "…",
+  "created": "2026-08-29",
+  "drawing": "path/to/drawing.dxf" | null,
+  "example": true,              // optional
+  "note": "…",                  // optional, for maintainers
+  "body": ["paragraph", "…"]
+}
+```
 
 ---
 
 ## 🚀 Usage & Integration
-* **Web Portal Entry**:  / 
-* **Remote Repository**: 
+* **Web Portal Entry**: no page of its own. It is read by `TIME.gantt`: a project with `"narrative": "<id>"` makes the Gantt fetch `../TIME.Narratives/<id>.json` and show `title`, `summary` and `drawing` as the tooltip on the project name (`TIME.gantt/js/utils/persistence.js`, `reflectNarrative`)
+* **Remote Repository**: https://github.com/LikeDotAudio/APK.softapp.TIME.Narratives.git
+
+There is nothing to build, run or test. To check the files: `python3 -m json.tool <file>.json`.
+
+---
+
+## 🏛 Philosophy
+
+* **A name, never a path.** A project names its narrative by bare id; the Gantt refuses any id containing `/` or `\` so the fetch cannot leave this folder (`TIME.gantt/js/utils/persistence.js`).
+* **A missing narrative is not an error.** A project without one is a project whose story has not been written yet: a 404 leaves the Gantt as it was, silently (`reflectNarrative`'s `.catch(() => {})`).
+* **Declare once, reference everything.** `the-nightly.json` argues for one night declared once with crew and gear referenced, not retyped three hundred times.
+* **Data, not code.** The folder holds only JSON; the reader lives in the app that uses it.
+
+---
+
+## 🛣 Plans
+Plans live only in the monorepo roadmap: `Documentation/🛣Roadmap/roadmap.htm`.

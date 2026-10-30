@@ -1,7 +1,7 @@
 {
   "$schema": "APK:Documentation/003_📖🔧🧩 Manual and Artifacts/APK:Softapps/TIME/Narratives/MANUAL PROCESSED - README.md",
   "id": "the-nightly",
-  "note": "The worked example for the project -> narrative link. Cited by APK:Softapps/TIME/GANTT/show.json's \"narrative\" key, which is the only live use of it; renaming this file breaks that pair.",
+  "note": "The worked example for the project -> narrative link. Cited by TIME.gantt/show.json's \"narrative\" key, which is the only live use of it; renaming this file breaks that pair.",
   "title": "The show runs three hundred times, so plan the night once",
   "summary": "A nightly studio show is not three hundred projects; it is one night, declared once, with the crew and the gear referenced rather than retyped.",
   "created": "2026-08-29",

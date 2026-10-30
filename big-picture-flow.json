@@ -4,7 +4,7 @@
   "title": "The Big Picture has to be able to hold a part",
   "summary": "The application behind 06a · Big Picture could draw a shape and could not express a thing, so nothing on the sheet could be joined to anything else in the repository.",
   "created": "2026-08-29",
-  "drawing": "APK:Softapps/DXF/Drawings/big-picture-flow.dxf",
+  "drawing": "EDITORS/EDITORS.CAD.Like.audio/Drawings/big-picture-flow.dxf",
   "body": [
     "CAD.LIKE.AUDIO drew geometry: line, circle, spline, rect, ellipse, tangent, measure. There was no reusable symbol, no port on a symbol, and no connection between two ports. A clock with an input and an output, drawn once and wired to others, was not representable at any level — so the Terminals table in APK:OS/Interfaces had nothing on a sheet to point at, and the pairing that several other items were waiting behind could not be attempted.",
     "The Flow block is the answer, and Flow is a set rather than one symbol: source, process, split and sink, all sharing one convention about where a port may sit. Top is control, bottom is power, left is input, right is output. The four sides are the whole point — a block whose ports are placed anywhere means a reader has to trace a wire to learn what it is, and a block whose sides are spoken for means signal reads left to right across the sheet while the two things that are not signal leave the horizontal alone.",
