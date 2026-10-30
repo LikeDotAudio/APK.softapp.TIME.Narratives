@@ -1,5 +1,5 @@
 {
-  "$schema": "APK:Documentation/003_📖🔧🧩 Manual and Artifacts/APK:Softapps/TIME/Narratives/MANUAL PROCESSED - README.md",
+  "$schema": "narrative.schema.json",
   "id": "the-nightly",
   "note": "The worked example for the project -> narrative link. Cited by TIME.gantt/show.json's \"narrative\" key, which is the only live use of it; renaming this file breaks that pair.",
   "title": "The show runs three hundred times, so plan the night once",

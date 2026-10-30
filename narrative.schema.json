@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "narrative.schema.json",
+  "title": "TIME.Narratives narrative",
+  "description": "The prose 'why' behind a project or a drawing. Read by id by TIME.gantt (js/utils/persistence.js reflectNarrative) and the OS timeline strip (OS/TimeLine/strip/read-gantt-project.js).",
+  "type": "object",
+  "required": ["id", "title", "summary", "created", "drawing", "body"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[^/\\\\]+$", "description": "Equals the file name without .json; never a path." },
+    "title": { "type": "string" },
+    "summary": { "type": "string" },
+    "created": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "drawing": { "type": ["string", "null"], "description": "Softapps-relative path of the drawing this narrative explains, or null." },
+    "example": { "type": "boolean" },
+    "note": { "type": "string", "description": "For maintainers; not shown." },
+    "body": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+  },
+  "additionalProperties": false
+}

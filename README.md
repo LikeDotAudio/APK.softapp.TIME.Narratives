@@ -18,12 +18,13 @@ A standalone Git repository, mounted as a submodule at `PODS/POD.THIN/Softapps/T
 |---|---|
 | `the-nightly.json` | Worked example of the project → narrative link: a nightly show planned as one night, repeated. `"example": true`. Cited by `TIME.gantt/show.json` (`"narrative": "the-nightly"`) — renaming the file breaks that pair |
 | `big-picture-flow.json` | Why the CAD needed Flow blocks (source / process / split / sink, ports on fixed sides). Its drawing is `EDITORS/EDITORS.CAD.Like.audio/Drawings/big-picture-flow.dxf` |
+| `narrative.schema.json` | JSON Schema every narrative names in `$schema`; the shape below, enforced |
 | `display.json` | The OS shell's display entry |
 
 ### Narrative shape
 ```json
 {
-  "$schema": "…",
+  "$schema": "narrative.schema.json",
   "id": "the-nightly",          // equals the file name without .json
   "title": "…",
   "summary": "…",
@@ -41,7 +42,11 @@ A standalone Git repository, mounted as a submodule at `PODS/POD.THIN/Softapps/T
 * **Web Portal Entry**: no page of its own. It is read by `TIME.gantt`: a project with `"narrative": "<id>"` makes the Gantt fetch `../TIME.Narratives/<id>.json` and show `title`, `summary` and `drawing` as the tooltip on the project name (`TIME.gantt/js/utils/persistence.js`, `reflectNarrative`)
 * **Remote Repository**: https://github.com/LikeDotAudio/APK.softapp.TIME.Narratives.git
 
-There is nothing to build, run or test. To check the files: `python3 -m json.tool <file>.json`.
+There is nothing to build or run. To check the files against the schema:
+
+```sh
+python3 -c "import json,jsonschema;s=json.load(open('narrative.schema.json'));[jsonschema.validate(json.load(open(f)),s) for f in ('the-nightly.json','big-picture-flow.json')]"
+```
 
 ---
 
