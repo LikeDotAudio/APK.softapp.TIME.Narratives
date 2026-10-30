@@ -12,4 +12,4 @@ Is `TIME.Narratives` deployed? Written by `.apk.scripts/smoke.py` from the modul
 
 Re-run: `python3 .apk.scripts/smoke.py PODS/POD.THIN/Softapps/TIME/TIME.Narratives`
 
-<!-- smoke:sig c28e9a7ae4c8 since 2026-10-30 12:51 EDT -->
+<!-- smoke:sig 34539b567e43 since 2026-10-30 12:51 EDT -->
