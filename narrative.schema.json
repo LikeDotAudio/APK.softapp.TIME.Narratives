@@ -1,20 +1,61 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "narrative.schema.json",
+  "$id": "narrative.schema.v1.json",
   "title": "TIME.Narratives narrative",
-  "description": "The prose 'why' behind a project or a drawing. Read by id by TIME.gantt (js/utils/persistence.js reflectNarrative) and the OS timeline strip (OS/TimeLine/strip/read-gantt-project.js).",
+  "description": "The prose 'why' behind a project or a drawing. Read by id by TIME.gantt (js/utils/persistence.js reflectNarrative) and the OS timeline strip (OS/TimeLine/strip/read-gantt-project.js). Version 1: a narrative may say \"formatVersion\": 1; a reader seeing a higher number must refuse it rather than half-read it. check.py validates every narrative against this schema.",
   "type": "object",
-  "required": ["id", "title", "summary", "created", "drawing", "body"],
+  "required": [
+    "id",
+    "title",
+    "summary",
+    "created",
+    "drawing",
+    "body"
+  ],
   "properties": {
-    "$schema": { "type": "string" },
-    "id": { "type": "string", "pattern": "^[^/\\\\]+$", "description": "Equals the file name without .json; never a path." },
-    "title": { "type": "string" },
-    "summary": { "type": "string" },
-    "created": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
-    "drawing": { "type": ["string", "null"], "description": "Softapps-relative path of the drawing this narrative explains, or null." },
-    "example": { "type": "boolean" },
-    "note": { "type": "string", "description": "For maintainers; not shown." },
-    "body": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+    "$schema": {
+      "type": "string"
+    },
+    "formatVersion": {
+      "const": 1,
+      "description": "Shape version of this file; absent = 1."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[^/\\\\]+$",
+      "description": "Equals the file name without .json; never a path."
+    },
+    "title": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "created": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "drawing": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Softapps-relative path of the drawing this narrative explains (e.g. EDITORS/EDITORS.CAD.Like.audio/Drawings/x.dxf), or null. check.py fails if the path does not exist in the monorepo checkout."
+    },
+    "example": {
+      "type": "boolean"
+    },
+    "note": {
+      "type": "string",
+      "description": "For maintainers; not shown."
+    },
+    "body": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    }
   },
   "additionalProperties": false
 }

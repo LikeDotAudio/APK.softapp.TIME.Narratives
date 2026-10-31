@@ -1,5 +1,6 @@
 {
   "$schema": "narrative.schema.json",
+  "formatVersion": 1,
   "id": "big-picture-flow",
   "title": "The Big Picture has to be able to hold a part",
   "summary": "The application behind 06a · Big Picture could draw a shape and could not express a thing, so nothing on the sheet could be joined to anything else in the repository.",

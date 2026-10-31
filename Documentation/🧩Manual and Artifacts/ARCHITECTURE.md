@@ -4,7 +4,9 @@
 
 | File | Role |
 |---|---|
-| `narrative.schema.json` | JSON Schema (draft 2020-12) for one narrative |
+| `narrative.schema.json` | JSON Schema (draft 2020-12) for one narrative; `$id` `narrative.schema.v1.json`, optional `formatVersion` 1 |
+| `index.json` | Every narrative's id, title and drawing, so a reader can list them without knowing ids; written by `check.py --write` |
+| `check.py` | The check: schema validation, id = file name, drawing path exists in the Softapps tree, index current |
 | `the-nightly.json` | The worked example; `TIME.gantt/show.json` names it (`"narrative": "the-nightly"`) |
 | `big-picture-flow.json` | Why the CAD gained Flow blocks; names `EDITORS/EDITORS.CAD.Like.audio/Drawings/big-picture-flow.dxf` |
 | `display.json` | The OS catalogue entry |
@@ -32,10 +34,11 @@ project.json  "narrative": "<id>"
 
 ## Adding a narrative
 
-1. Write `<id>.json` with `"$schema": "narrative.schema.json"`.
+1. Write `<id>.json` with `"$schema": "narrative.schema.json"` and `"formatVersion": 1`.
 2. Set `"narrative": "<id>"` on the project in `TIME.gantt`.
-3. Validate:
+3. Rebuild the index and check:
 
 ```sh
-python3 -c "import json,jsonschema,glob;s=json.load(open('narrative.schema.json'));[jsonschema.validate(json.load(open(f)),s) for f in glob.glob('*.json') if f not in ('narrative.schema.json','display.json')]"
+python3 check.py --write   # rewrites index.json
+python3 check.py           # schema, id = file name, drawing exists, index current; exit 1 on failure
 ```

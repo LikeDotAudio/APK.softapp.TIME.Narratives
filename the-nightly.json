@@ -1,5 +1,6 @@
 {
   "$schema": "narrative.schema.json",
+  "formatVersion": 1,
   "id": "the-nightly",
   "note": "The worked example for the project -> narrative link. Cited by TIME.gantt/show.json's \"narrative\" key, which is the only live use of it; renaming this file breaks that pair.",
   "title": "The show runs three hundred times, so plan the night once",
