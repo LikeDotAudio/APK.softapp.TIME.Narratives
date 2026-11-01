@@ -26,3 +26,6 @@ Part of the APK:OS shell's planning chain: read by TIME.gantt (title-bar tooltip
 - **Schema versioned** — `$id` is `narrative.schema.v1.json`; optional `formatVersion` (const 1) added to the schema and stamped on both narratives; the description tells readers to refuse a higher number.
 - **Drawing paths checked** — `check.py` fails if a `drawing` does not exist under the Softapps tree this folder sits in (skipped, and said so, outside the monorepo). `big-picture-flow.json`'s drawing resolves. Bare Softapps-relative paths are kept rather than ids, because the CAD repo has no drawing-id registry to point at; the check makes a rename there visible.
 - **Discovery without knowing ids** — `index.json` lists every narrative (id, title, drawing), generated and checked by `check.py`.
+
+## Releases
+- **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
