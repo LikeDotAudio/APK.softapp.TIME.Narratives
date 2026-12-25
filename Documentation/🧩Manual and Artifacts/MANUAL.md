@@ -8,7 +8,7 @@ This folder holds narratives. A narrative is a JSON file that tells why a projec
 
 ## Before you start
 
-- Python 3 with the `jsonschema` package must be installed.
+- You must install Python 3 with the `jsonschema` package.
 - For the drawing check, use a full checkout of APK.audio.
 
 ## The screen
@@ -51,7 +51,7 @@ Use `null` for `drawing` when there is no drawing.
 
 The schema does not permit other fields.
 
-CAUTION: The file name `the-nightly.json` is used by the Gantt example project. Do not rename it without the project file.
+CAUTION: The Gantt example project uses the file name `the-nightly.json`. Do not rename it without the project file.
 
 ## Troubleshooting
 
